@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Nails</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <div id="intro">
+        <img src="logo.jpeg" alt="Cargando AR Nails..." class="logo-intro">
+    </div>
+
+    <header>
+        <h1 id="titulo">AR Nails</h1>
+        <p>Manicura y diseños exclusivos</p>
+    </header>
+
+    <section id="diseños" class="seccion">
+        <img src="logo.jpeg" alt="Logo AR Nails" class="logo-principal">
+    </section>
+
+    <section id="fotos" class="seccion">
+        <h2>Nuestros Diseños</h2>
+        
+        <div class="contenedor-carrusel">
+            <button class="boton-nav" onclick="cambiarImagen(-1)">&#10094;</button>
+            
+            <img class="img-carrusel mostrar" src="d1.jpeg" alt="Diseño 1">
+            <img class="img-carrusel" src="d2.jpeg" alt="Diseño 2">
+            <img class="img-carrusel" src="d3.jpeg" alt="Diseño 3">
+            <img class="img-carrusel" src="d4.jpeg" alt="Diseño 4">
+            <img class="img-carrusel" src="d9.jpeg" alt="Diseño 9">
+            <img class="img-carrusel" src="d5.jpeg" alt="Diseño 5">
+            <button class="boton-nav" onclick="cambiarImagen(1)">&#10095;</button>
+        </div>
+    </section>
+
+    <script>
+        // 1. Lógica de la Pantalla de Carga
+        window.addEventListener("load", function() {
+            setTimeout(function() {
+                document.getElementById("intro").classList.add("ocultar-intro");
+            }, 2500); // 2.5 segundos de espera
+        });
+
+        // 2. Lógica del Carrusel
+        let indice = 0;
+        mostrarImagen(indice);
+
+        function cambiarImagen(n) {
+            indice += n;
+            mostrarImagen(indice);
+        }
+
+        function mostrarImagen(n) {
+            let imagenes = document.getElementsByClassName("img-carrusel");
+            
+            if (n >= imagenes.length) { indice = 0; }
+            if (n < 0) { indice = imagenes.length - 1; }
+
+            for (let i = 0; i < imagenes.length; i++) {
+                imagenes[i].style.display = "none";
+                imagenes[i].classList.remove("mostrar");
+            }
+            imagenes[indice].style.display = "block";
+            imagenes[indice].classList.add("mostrar");
+        }
+
+        // Cambio automático cada 4 segundos
+        setInterval(() => { cambiarImagen(1); }, 4000);
+    </script>
+
+</body>
+</html>
